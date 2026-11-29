@@ -2,11 +2,11 @@
 title: "Open Orbit — one page for every patch I send and every project I build"
 date: 2026-11-29
 categories: ["software"]
-tags: ["open-source", "github-actions", "github-pages", "python", "javascript", "svg", "redmine", "foreman", "craft-watch"]
+tags: ["open-source", "github-actions", "github-pages", "python", "javascript", "svg", "redmine", "foreman", "craft-watch", "linux", "kernel"]
 ---
 
-*How a public page now follows my upstream contributions (pull requests, issues and bug
-reports on three kinds of tracker) and my own projects (commits, releases and their files),
+*How a public page now follows my upstream contributions (pull requests, issues, bug
+reports and a Linux kernel patch, on three kinds of tracker and a mailing list) and my own projects (commits, releases and their files),
 who acts next on each, and how it runs itself on GitHub Pages. Built in a day on the design
 of craft-watch, adapted, and published at
 [abdelhaleemahmed.github.io/open-orbit](https://abdelhaleemahmed.github.io/open-orbit/).*
@@ -20,8 +20,8 @@ of craft-watch, adapted, and published at
 Over the last weeks I sent fixes to projects I use every day: the Foreman and its plugins,
 the Foreman documentation, Wayfire and its plugins, Cairo-Dock, mhvtl, ltfs, ReaR, fog-proxmox,
 and a few more. Some of that work lives on GitHub as pull requests and issues. Some lives on
-the Foreman project's own Redmine as bug reports. One day a kernel bug report will sit on a
-Bugzilla. And my own small tools — vmctl, mhvtl-console, bmr-console, slimv and others — have
+the Foreman project's own Redmine as bug reports. One patch went to the Linux kernel itself,
+by e-mail to its SCSI mailing list, where there is no tracker at all. And my own small tools — vmctl, mhvtl-console, bmr-console, slimv and others — have
 their own commits and releases.
 
 Each tracker shows its own part, and none of them answers the questions I actually ask:
@@ -60,9 +60,9 @@ and what to write fresh:
 
 The site has two halves, and a switch on every page moves between them:
 
-- **Contributions** — what I sent to other projects. Today: **61 contributions to 19
-  projects** (41 pull requests and 7 issues on GitHub, 13 bug reports on the Foreman Redmine);
-  11 merged, 40 open, 10 closed.
+- **Contributions** — what I sent to other projects. Today: **62 contributions to 20
+  projects** (41 pull requests and 7 issues on GitHub, 13 bug reports on the Foreman Redmine,
+  and one patch merged into the Linux kernel); 12 merged, 40 open, 10 closed.
 - **My projects** — my own repositories. Today: **9 projects, 159 commits, 25 releases**.
 
 ### 3.1 The map
@@ -178,7 +178,58 @@ day view. Click a row and the hero moves to it.
 
 ![One row per commit: written (white), first in a release (green), checks result (square), releases as stars](images/09-journey-rows.png)
 
-### 3.4 Is my download the real one?
+### 3.4 A patch by e-mail: the Linux kernel
+
+![The journey of the kernel patch: sent, reviewed, added by the SCSI maintainer, part of Linux](images/12-kernel-patch.png)
+
+Not everything has a tracker. The Linux kernel takes its changes as patches sent by e-mail and
+reviewed on a mailing list. Mine started with mhvtl-console: building and removing virtual tape
+libraries in a loop, the host began refusing to create new ones, and only a reboot cleared it.
+The cause was in the kernel, in the `ch` driver — the one that makes `/dev/sch0` for a tape
+changer. It took a reference to every drive the changer reports and never dropped one, so a
+removed library's drives could never be released.
+
+The fix, *scsi: ch: Do not keep references to data transfer element devices*, went the usual
+kernel way, and every step can be read in the mainline history:
+
+| Step | When | Who |
+|---|---|---|
+| Sent to the linux-scsi mailing list (v2 on 29 Sep, to correct its `Fixes:` tag) | 22 Sep 2026 | me |
+| Reviewed | the same day | Laurence Oberman (Red Hat) |
+| Applied to the SCSI tree, as `27c0f718d3b3` | 6 Oct 2026 | Martin K. Petersen |
+| Pulled into mainline in a batch of six SCSI fixes | 11 Oct 2026 | James Bottomley's pull, merged by Linus Torvalds |
+| First in a release | 7.3-rc7, then **Linux 7.3** | marked for the stable kernels |
+
+There is no tracker to ask about a mailing-list patch, so it is listed by hand in
+`data/manual.json` — and it goes through the same checks as every collected record, so a
+wrong field is refused (the hand-listed entries keep their last good version) instead of
+reaching the page. It has its own kind, `patch`, on its
+own "tracker", `mail`:
+
+```json
+{
+  "id": "mail:linux/scsi#27c0f718d3b3",
+  "tracker": "mail",
+  "kind": "patch",
+  "project": "Linux kernel / SCSI",
+  "number": "27c0f718d3b3",
+  "title": "scsi: ch: Do not keep references to data transfer element devices",
+  "state": "merged",
+  "merged_at": "2026-10-11T16:23:19Z",
+  "review": "APPROVED",
+  "approvals": 1,
+  "merged_by": "Martin K. Petersen"
+}
+```
+
+So the page calls it a patch, not a pull request, and refers to it by its commit hash, not a
+`#number`; its link goes to the commit in mainline. Its journey reads *I send a patch → checked
+by people → added by Martin K. Petersen → in the project*, and its project page explains the
+mailing-list route and how to follow a thread on lore.kernel.org. Plain words had to learn one
+thing: kernel subjects stack their prefixes (`scsi: ch:`), so up to three are removed, and the
+title reads "Do not keep references to data transfer element devices."
+
+### 3.5 Is my download the real one?
 
 ![The download checker recognising the real vmctl v4.0.3 wheel](images/10-check.png)
 
@@ -194,7 +245,7 @@ sha256sum vmctl-4.0.3-py3-none-any.whl
 # 9d4f1678c3770b7e6aeed0708bda9f02b544f0d27908196e19f02ab3186a7816
 ```
 
-### 3.5 On a phone
+### 3.6 On a phone
 
 <img src="images/11-phone-map.png" alt="The map view on a phone: readable lane names at 'now', swiped sideways for history" width="300">
 
@@ -250,7 +301,7 @@ file per source, one record shape for everything, one run that publishes
 | **GitHub** | One GraphQL search, `author:<login> is:pr`, then `is:issue`, across all repositories at once, with review decision, merge state, check runs and who merged | a token (Actions provides one) |
 | **Redmine** (Foreman) | `GET /issues.json?author_id=<id>&status_id=*` — the "Pull request" custom field gives the links both ways | nothing: public |
 | **Bugzilla** | `GET /rest/bug?id=...` for the listed bug numbers (searching by reporter needs an e-mail address) | nothing |
-| **By hand** | `data/manual.json`, for a mailing-list thread no tracker can be asked about | — |
+| **By hand** | `data/manual.json`, for work no tracker can be asked about — the kernel patch, sent to a mailing list | — |
 | **My projects** | One GraphQL query for the repositories listed in `config.json` (`my_projects`): newest 100 commits with their check results, releases with every file's SHA-256, issues and pull requests others opened; plus published security advisories and the OpenSSF Scorecard score | the token |
 
 Only the repositories I list appear under My projects — forks I made to send pull requests
@@ -369,7 +420,7 @@ Actions*, add the variable `PAGES_ENABLED` = `true`, and run *Update data* once.
 
 ## 9. What's next
 
-- A kernel bug report, to bring the Bugzilla part to life.
+- The Bugzilla part is built and tested against the kernel's Bugzilla, waiting for a first report there.
 - A book that explains every file of it, written locally, chapter by chapter, from the
   finished code.
 
