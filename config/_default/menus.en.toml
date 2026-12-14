@@ -10,3 +10,7 @@
   name = "Tags"
   pageRef = "tags"
   weight = 30
+[[main]]
+  name = "YouTube"
+  url = "https://www.youtube.com/@SystemArchaeology"
+  weight = 40

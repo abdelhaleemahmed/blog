@@ -205,6 +205,7 @@ sudo dnf install mhvtl-gui-3.4.0-1.el9.noarch.rpm
 
 - **المصدر والإصدارات:** [github.com/abdelhaleemahmed/mhvtl-console](https://github.com/abdelhaleemahmed/mhvtl-console)
 - **دليل المستخدم**، بالعربية والإنجليزية: [abdelhaleemahmed.github.io/mhvtl-console](https://abdelhaleemahmed.github.io/mhvtl-console/)
+- **سلسلة فيديو** على يوتيوب، من معنى مكتبة الأشرطة إلى iSCSI وCHAP: [System Archaeology](https://www.youtube.com/@SystemArchaeology)
 - **MHVTL نفسه**، وهو من يقوم بالعمل الحقيقي: [github.com/markh794/mhvtl](https://github.com/markh794/mhvtl)
 
 ما زالت الحزمة تُسمّى `mhvtl-gui` — فهذا هو مسار الترقية للمضيفات التي لديها واحدة

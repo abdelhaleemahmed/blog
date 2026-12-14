@@ -617,6 +617,8 @@ a migration rather than a label.
 
 ## The kernel bug it found
 
+> I tell this story on video too: [A twenty-year-old kernel leak, found by a tape library](https://www.youtube.com/watch?v=QHd97sBsJcw).
+
 The hardest thing this project produced was not in this project.
 
 Building and removing libraries in a loop, the host began refusing to create new ones.

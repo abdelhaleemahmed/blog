@@ -213,6 +213,7 @@ first password is `mhvtl`, and it asks you to change it.
 
 - **Source and releases:** [github.com/abdelhaleemahmed/mhvtl-console](https://github.com/abdelhaleemahmed/mhvtl-console)
 - **User guide**, in English and Arabic: [abdelhaleemahmed.github.io/mhvtl-console](https://abdelhaleemahmed.github.io/mhvtl-console/)
+- **Video series** on YouTube, from what a tape library is to iSCSI and CHAP: [System Archaeology](https://www.youtube.com/@SystemArchaeology)
 - **MHVTL itself**, which does the real work: [github.com/markh794/mhvtl](https://github.com/markh794/mhvtl)
 
 The package is still called `mhvtl-gui` — that is the upgrade path for hosts that already
