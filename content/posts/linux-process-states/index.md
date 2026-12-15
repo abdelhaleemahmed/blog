@@ -1,5 +1,5 @@
 ---
-title: "Linux process states: a guide I had to fix before publishing"
+title: "Linux process states: what ps is really telling you"
 date: 2026-12-15
 categories: ["software"]
 tags: ["linux", "processes", "sysadmin", "documentation", "c", "arabic", "open-source"]
@@ -32,7 +32,7 @@ into it, so you can see it in `ps` yourself. The programs build without
 warnings with `gcc -Wall -Wextra`, and the pages include their source
 straight from the repository, so the code on the page is the code you build.
 
-## Myths my draft repeated
+## Common myths, corrected
 
 **"K is kernel thread sleep."** It isn't. `K` stood for *wakekill*: a
 sleeping task that a fatal signal can still wake. Some 2.6 and 3.x kernels
