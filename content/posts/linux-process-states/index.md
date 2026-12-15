@@ -22,7 +22,7 @@ in English and Arabic:
 ## What the guide covers
 
 - every state `ps` can show today: `R`, `S`, `D`, `T`, `t`, `Z`, `X` and `I`,
-  plus the historical `K` and `W` you still meet in old material
+  and why old articles mention `K` and `W`, which `ps` never actually showed
 - what moves a process from one state to another, and how to watch it happen
 - context switches, scheduling policies, nice values and signals
 - a cheat sheet and troubleshooting scenarios
@@ -34,10 +34,12 @@ straight from the repository, so the code on the page is the code you build.
 
 ## Common myths, corrected
 
-**"K is kernel thread sleep."** It isn't. `K` stood for *wakekill*: a
-sleeping task that a fatal signal can still wake. Some 2.6 and 3.x kernels
-showed it; current kernels report it as `D`. Idle kernel threads have their
-own letter, `I`, since Linux 4.14, and they don't count in the load average.
+**"K is kernel thread sleep."** It isn't, and `ps` never showed it anyway.
+Kernels 2.6.33 to 3.13 had `K (wakekill)` in their table of state names, for
+a sleep that a fatal signal can still interrupt. But the kernel masked that
+bit out before reporting the state, so a killable sleep has always appeared
+as `D`. Idle kernel threads do have their own letter, `I`, since Linux 4.14,
+and they don't count in the load average.
 
 **"Real-time priorities 1–49 are FIFO and 50–99 are round-robin."** Both
 `SCHED_FIFO` and `SCHED_RR` use the full range 1 to 99. The policy is a
@@ -97,8 +99,8 @@ $ ps -o pid,stat,wchan:20,cmd -p $!
 ```
 
 It is the killable kind of `D`, so `kill` ends it at once, while a signal the
-program ignores does not wake it. That shows the difference between the old
-`K` and a plain `D` on a hung NFS mount.
+program ignores does not wake it. A plain `D`, such as a process stuck on a
+hung NFS mount, ignores even `SIGKILL`, yet `ps` shows both as `D`.
 
 ## Links
 
