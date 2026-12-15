@@ -1,0 +1,13 @@
+/* Arabic (RTL) pages: code reads left to right.
+   Without this, code blocks in Arabic posts are right-aligned and their
+   punctuation is reordered ("$ sleep 30 &" showed as "& sleep 30 $"). */
+[dir="rtl"] pre,
+[dir="rtl"] pre code {
+  direction: ltr;
+  text-align: left;
+}
+
+[dir="rtl"] :not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

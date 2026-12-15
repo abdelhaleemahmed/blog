@@ -19,6 +19,7 @@
     <g id="r" class="badge"><circle r="14"/><text y="5">R</text></g>
     <g id="sleep" class="state sleep"><circle r="49"/><text y="5">Sleeping</text></g>
   </defs>
+  <rect width="1000" height="560" rx="12" fill="#ffffff"/>
   <g class="arrow">
     <path d="M86 144V240"/>
     <path d="M144 298H242"/>
