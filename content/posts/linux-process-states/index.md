@@ -6,27 +6,21 @@ tags: ["linux", "processes", "sysadmin", "documentation", "c", "gdb", "arabic", 
 ---
 
 Every Linux admin reads the `STAT` column in `ps` many times a day: `R`, `S`,
-`D`, `Z`. Most of us learned what the letters mean from blog posts and cheat
-sheets, and so did I. In early 2025 I wrote a guide to process states for my
-students, put it aside, and came back to it this month to publish it.
-
-Checking it before publishing changed the whole guide. About 25 things in my
-own draft were wrong, and several of them are mistakes you'll find in many
-articles online. Fixing the sentences wasn't enough: a reader has no reason
-to believe my corrected sentence over someone else's wrong one. So I rewrote
-the guide around one rule: **nothing is claimed that isn't shown.** Every
-chapter runs a small program, shows the real output from a lab VM, and only
-then explains it.
-
-The guide: **[Linux Process States](https://abdelhaleemahmed.github.io/linux-process-states/)**
-([العربية](https://abdelhaleemahmed.github.io/linux-process-states/ar/)).
+`D`, `Z`. Most explanations of those letters stop at a table. **[Linux Process
+States](https://abdelhaleemahmed.github.io/linux-process-states/)**
+([العربية](https://abdelhaleemahmed.github.io/linux-process-states/ar/)) is a
+free, hands-on guide that goes further: a small program puts a process into
+each state, you see the real output, and the explanation follows from what
+is on the screen. When a process hangs, refuses to die or piles up zombies,
+you'll know where to look and what the numbers mean.
 
 ![Linux process states and transitions](process-states.svg)
 
-## Myths, and the output that settles them
+## Common beliefs, tested
 
-Every output below comes from the guide's lab VM (Rocky Linux 9, kernel
-5.14, 2 CPUs).
+Here are some things often said about process states, each put to the test
+on a real system. Every output below comes from the guide's lab VM (Rocky
+Linux 9, kernel 5.14, 2 CPUs).
 
 ### "`kill -9` always works"
 
