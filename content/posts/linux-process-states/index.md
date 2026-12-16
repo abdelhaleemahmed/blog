@@ -1,6 +1,6 @@
 ---
 title: "Linux process states: what ps is really telling you"
-date: 2026-12-15
+date: 2026-12-16
 categories: ["software"]
 tags: ["linux", "processes", "sysadmin", "documentation", "c", "gdb", "arabic", "open-source"]
 ---
@@ -24,7 +24,8 @@ Linux 9, kernel 5.14, 2 CPUs).
 
 ### "`kill -9` always works"
 
-Not on a process in `D`, uninterruptible sleep. The guide makes a real one:
+Not on a process in `D`, uninterruptible sleep. The guide's
+[troubleshooting labs](https://abdelhaleemahmed.github.io/linux-process-states/22-troubleshooting-labs.html) make a real one:
 it suspends a small device-mapper disk, so a write to it waits for an answer
 that doesn't come.
 
@@ -61,8 +62,8 @@ procs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----
 
 `b` is 0. It counts only tasks that wait in the kernel's I/O-wait functions,
 and this one waits in a general "wait for completion". A task stuck in
-`fsync()` waiting for the disk does show up in `b`, as the guide's case
-study shows. Use `ps` to find `D` tasks, not `vmstat`.
+`fsync()` waiting for the disk does show up in `b`, as the guide's
+[case study](https://abdelhaleemahmed.github.io/linux-process-states/23-the-service-that-stopped-answering.html) shows. Use `ps` to find `D` tasks, not `vmstat`.
 
 ### "A zombie can be killed"
 
@@ -94,7 +95,8 @@ $ pp=$(ps -o ppid= -p $z); kill $pp; sleep 1; ps -eo stat= | grep -c '^Z'
 0
 ```
 
-The lasting fix is a parent that calls `wait()` for its children.
+The lasting fix is a parent that calls `wait()` for its children, which the
+chapter [Ending: Z and X](https://abdelhaleemahmed.github.io/linux-process-states/09-ending.html) builds in C.
 
 ### "`K` is the state of a sleeping kernel thread"
 
@@ -130,7 +132,8 @@ The values are sets of bits:
 
 `ps` reports only the basic state, so the killable, freezable wait is a
 plain `D`. Idle kernel threads do have their own letter, `I`, since Linux
-4.14.
+4.14. The guide's [state reference](https://abdelhaleemahmed.github.io/linux-process-states/11-state-reference.html) lists every
+letter with the kernel code behind it.
 
 ### "A system call is a context switch"
 
@@ -154,7 +157,8 @@ Ten context switches, in 0.65 seconds spent in the kernel (`sys`). Switches
 come from waiting and from sharing a CPU, not from system calls. (Run that
 `perf stat` without `sudo` on a default RHEL-like system and it prints 0,
 whatever happens: an unprivileged user can then count only user mode, and
-`perf` says so with a quiet `:u`.)
+`perf` says so with a quiet `:u`. The chapter
+[Context Switching](https://abdelhaleemahmed.github.io/linux-process-states/15-context-switching.html) has the details.)
 
 ### "Real-time priorities 1–49 are FIFO and 50–99 are round-robin"
 
@@ -194,7 +198,8 @@ $ top -b -n 2 -d 3 -p $n,$r | tail -3; ps -o pid,cls,rtprio,ni,pri,stat,cmd -p $
 95% against 3%: the kernel keeps the last 5% of each second for normal
 tasks. That margin is for normal tasks only. Two `SCHED_FIFO` tasks of the
 same priority on one CPU get about 95% and 0%: the first never yields, and
-the second gets nothing. The guide's Priorities chapter shows that run too.
+the second gets nothing. The guide's
+[Priorities](https://abdelhaleemahmed.github.io/linux-process-states/16-priorities.html) chapter shows that run too.
 
 ### "Only root can use nice values -20 to -11"
 
@@ -266,36 +271,42 @@ $ sudo dmsetup resume datadisk; sleep 1; ps -L -o pid,lwp,stat,wchan:22,comm -p 
 ```
 
 The storage was fixed and the service was still down, until `kill -CONT`.
-This comes from the guide's case study, where a service stops answering
-and you find out why, layer by layer, without stopping it.
+This comes from the guide's case study
+[The Service That Stopped Answering](https://abdelhaleemahmed.github.io/linux-process-states/23-the-service-that-stopped-answering.html),
+where a service stops answering and you find out why, layer by layer,
+without stopping it.
 
 ## What the guide covers
 
-- **Processes from scratch:** what a process is, how a program becomes one
-  (`fork`, `exec`, `wait`, step by step under `strace`), and what it needs
-  from the system.
-- **The states, hands-on:** one chapter per group of states, `R`, then `S`,
-  `D` and `I`, then `T` and `t`, then `Z` and `X`. In each, a program puts a
-  process into the state, and you watch and poke it. A last chapter shows
-  that a multithreaded process has no single state: one thread can run
-  while another sleeps and a third is stuck in `D`.
-- **Signals and signal handlers:** why programs handle signals, how the
-  kernel delivers them, `EINTR` and `SA_RESTART`, and what a handler may do.
-- **Looking inside a process with gdb:** `fork` seen from both processes, a
-  program stopped inside its signal handler, attaching to a running service,
-  and core dumps.
-- **Load average and pressure:** what the three load numbers count, why
-  a high load with idle CPUs means tasks in `D`, and Pressure Stall
-  Information, the time tasks lose waiting for CPU, memory and I/O.
-- **Context switches, priorities, containers and observability,** all
-  measured on the VM: `perf`, `chrt`, PID 1 in a container, BPF tools.
-- **Four troubleshooting labs** (zombies, a hang in `D`, a stopped service,
-  saturated CPUs) and **case studies**: a service that stopped answering,
-  an application that froze in a deadlock, and a job slowed down by a CPU
-  limit on an idle machine.
-- **A symptom guide, a state reference, a cheat sheet, practice problems
-  and a glossary.** Learning paths on the home page show where to start.
+27 chapters in five parts, each chapter opening with its core ideas:
 
+- **Processes from scratch** (chapters 1–4): what a process is, how a
+  program becomes one (`fork`, `exec`, `wait`, step by step under
+  `strace`), what it needs from the system, and how to find and watch it.
+- **The states, hands-on** (5–10): one chapter per group of states, `R`,
+  then `S`, `D` and `I`, then `T` and `t`, then `Z` and `X`. In each, a
+  program puts a process into the state, and you watch and poke it. The
+  last chapter shows that a multithreaded process has no single state: one
+  thread can run while another sleeps and a third is stuck in `D`.
+- **State reference** (11–12): every state letter with its kernel
+  definition, every transition with its cause, and an interactive
+  simulator.
+- **Advanced topics** (13–20): the load average, Pressure Stall
+  Information, context switches, priorities and real-time scheduling,
+  signals and signal handlers, looking inside a process with `gdb`, PID 1
+  in a container, and BPF tools that show where a task's time goes.
+- **Troubleshooting** (21–27): monitoring tools, four labs (zombies, a hang
+  in `D`, a stopped service, saturated CPUs), four case studies (a service
+  that stopped answering, an application that froze in a deadlock, a job
+  slowed down by a CPU limit on an idle machine, and a 2.5-hour unzip on a
+  64-thread server), and practice problems.
+- **Appendices:** a symptom guide, a cheat sheet, reference tables, further
+  reading and a glossary. Learning paths on the home page show where to
+  start.
+
+Every hands-on chapter has a terminal recording that plays in the page,
+and 27 diagrams draw what the text explains: the state machine, the path of
+a signal, a zombie being reaped, the lock chain behind a frozen service.
 Every example program is explained line by line and every tool option by
 option. The chapters end with exercises whose answers were run on the same
 VM, and a test script runs all the programs and checks that each really
