@@ -276,17 +276,25 @@ and you find out why, layer by layer, without stopping it.
   from the system.
 - **The states, hands-on:** one chapter per group of states, `R`, then `S`,
   `D` and `I`, then `T` and `t`, then `Z` and `X`. In each, a program puts a
-  process into the state, and you watch and poke it.
+  process into the state, and you watch and poke it. A last chapter shows
+  that a multithreaded process has no single state: one thread can run
+  while another sleeps and a third is stuck in `D`.
 - **Signals and signal handlers:** why programs handle signals, how the
   kernel delivers them, `EINTR` and `SA_RESTART`, and what a handler may do.
 - **Looking inside a process with gdb:** `fork` seen from both processes, a
   program stopped inside its signal handler, attaching to a running service,
   and core dumps.
+- **Load average and pressure:** what the three load numbers count, why
+  a high load with idle CPUs means tasks in `D`, and Pressure Stall
+  Information, the time tasks lose waiting for CPU, memory and I/O.
 - **Context switches, priorities, containers and observability,** all
   measured on the VM: `perf`, `chrt`, PID 1 in a container, BPF tools.
 - **Four troubleshooting labs** (zombies, a hang in `D`, a stopped service,
-  saturated CPUs) and a **case study**.
-- **A state reference, a cheat sheet, practice problems and a glossary.**
+  saturated CPUs) and **case studies**: a service that stopped answering,
+  an application that froze in a deadlock, and a job slowed down by a CPU
+  limit on an idle machine.
+- **A symptom guide, a state reference, a cheat sheet, practice problems
+  and a glossary.** Learning paths on the home page show where to start.
 
 Every example program is explained line by line and every tool option by
 option. The chapters end with exercises whose answers were run on the same
