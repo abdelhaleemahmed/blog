@@ -5,7 +5,7 @@ categories: ["software"]
 tags: ["python", "http", "static-sites", "hugo", "sphinx", "windows", "networking", "open-source"]
 ---
 
-{{< figure default=true src="images/servewise-hero.png" alt="ServeWise: an owl in a browser window" width="200" >}}
+{{< figure default=true src="images/servewise-hero.png" alt="ServeWise: an owl in a browser window" width="144" >}}
 
 Every static site ends the same way: you build it, then open it locally to check
 it before you publish. The usual tool for that is one line of Python:

@@ -5,7 +5,7 @@ categories: ["software"]
 tags: ["python", "http", "static-sites", "hugo", "sphinx", "windows", "networking", "open-source"]
 ---
 
-{{< figure default=true src="images/servewise-hero.png" alt="ServeWise: an owl in a browser window" width="200" >}}
+{{< figure default=true src="images/servewise-hero.png" alt="ServeWise: an owl in a browser window" width="144" >}}
 
 ينتهي العمل على أي موقع ثابت بالطريقة نفسها: تبنيه، ثم تفتحه محليًا لتتحقق منه
 قبل النشر. والأداة المعتادة لذلك سطر واحد من Python:
